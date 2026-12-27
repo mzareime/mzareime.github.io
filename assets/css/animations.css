@@ -1,0 +1,16 @@
+@keyframes ambient-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(35px,55px,0) scale(1.13); } }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+
+.hero-orbit { animation: orbit-turn 90s linear infinite; }
+
+/* به‌صورت پیش‌فرض محتوا دیده می‌شود */
+.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+
+/* فقط اگر JS واقعاً اجرا شد، حالت مخفی اعمال می‌شود */
+.js-ready .reveal { opacity: 0; transform: translateY(22px); }
+.js-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal, .js-ready .reveal { opacity: 1 !important; transform: none !important; }
+}
