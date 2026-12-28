@@ -135,11 +135,23 @@
     line-height: 2.15;
   }
   
+  /* ============================================================
+     HERO ACTIONS — EQUAL-WIDTH BUTTONS
+     Uses CSS Grid with two equal columns so both buttons
+     (primary + secondary) are always the exact same width,
+     regardless of their text length or the active language.
+  
+     Because the buttons are equal width, switching languages
+     (Persian ↔ English) swaps their positions naturally —
+     primary moves from right to left — without any visual jump
+     or layout shift. The two "slots" keep the same total space.
+     ============================================================ */
   .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    width: min(100%, 360px);
+    margin-inline: auto;
   }
   
   /* ============================================================
@@ -172,17 +184,6 @@
     background: rgba(255, 255, 255, .04);
   }
   .button--secondary:hover { background: rgba(255, 255, 255, .09); }
-  
-  /* ============================================================
-     HERO ACTION BUTTON ORDER — KEEP BOXES IN PLACE
-     In Persian (RTL): primary on the right, secondary on the left.
-     In English (LTR): the natural flow would swap them, so we
-     use CSS `order` to keep them in the same visual positions.
-     Only the text content inside each button changes — the boxes
-     themselves do not move.
-     ============================================================ */
-  html.is-english .hero-actions .button--primary   { order: 2; }
-  html.is-english .hero-actions .button--secondary { order: 1; }
   
   /* Small note at the bottom of the hero */
   .hero-note {
