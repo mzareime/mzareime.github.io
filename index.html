@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- ============================================================
+       PAGE BASICS
+       ============================================================ -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+
+  <!-- Page description for search engines (SEO) — unique per page -->
+  <meta name="description" content="فضای دیجیتال شخصی من؛ پروژه‌ها، نوشته‌ها و راه‌های ارتباطی.">
+
+  <!-- Browser tab title — unique per page -->
+  <title>M. Zarei | Home</title>
+
+  <!-- ============================================================
+       PRE-RENDER STATE SCRIPT (runs BEFORE body is parsed)
+       Applies saved theme & language so there is no flash of the
+       wrong state at first paint. Kept tiny and inline on purpose.
+       ============================================================ -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+
+        // Apply saved theme immediately
+        if (localStorage.getItem("myspace-theme") === "light") {
+          root.dataset.theme = "light";
+        }
+
+        // Apply saved language immediately
+        if (localStorage.getItem("myspace-language") === "en") {
+          root.lang = "en";
+          root.dir = "ltr";
+          root.classList.add("is-english");
+
+          // Hide translated text until language.js swaps it to English
+          // (prevents a brief flash of Persian text)
+          root.classList.add("i18n-pending");
+
+          // Safety: never leave text hidden forever if language.js fails
+          setTimeout(function () {
+            root.classList.remove("i18n-pending");
+          }, 1500);
+        }
+      } catch (e) {
+        // localStorage may be unavailable (e.g. file:// in some browsers)
+      }
+    })();
+  </script>
+
+  <!-- ============================================================
+       FAVICON (browser tab icon)
+       Inline SVG: dark circle with white "M" — no external file
+       ============================================================ -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23080b14'/%3E%3Cpath d='M 8 24 L 10 8 L 16 20 L 22 8 L 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- ============================================================
+       FONTS (Google Fonts)
+       Inter: for English text | Vazirmatn: for Persian text
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ============================================================
+       STYLESHEETS (CSS)
+       Order matters: main (tokens) → components → animations → responsive
+       ============================================================ -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- ============================================================
+       SCRIPTS (JavaScript)
+       Order matters:
+       1. translations.js  → Persian/English dictionary
+       2. components.js    → injects header & footer (must load first)
+       3. language.js      → language switching logic
+       4. navigation.js    → mobile menu + active nav
+       5. animations.js    → reveal-on-scroll animations
+       6. main.js          → final boot + theme + back-to-top
+       ============================================================ -->
+  <script defer src="assets/data/translations.js"></script>
+  <script defer src="assets/js/components.js"></script>
+  <script defer src="assets/js/language.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/animations.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       AMBIENT BACKGROUND BLOBS
+       Purely decorative — pointer-events: none in CSS
+       ============================================================ -->
+  <div class="ambient ambient--purple" aria-hidden="true"></div>
+  <div class="ambient ambient--blue" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SITE HEADER
+       Actual content is injected by components.js.
+       To edit the header, only modify assets/js/components.js.
+       ============================================================ -->
+  <header class="site-header" data-site-header></header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+
+    <!-- ==========================================================
+         SECTION 1 — HERO (top of the page)
+         ========================================================== -->
+    <section class="hero container" id="home">
+
+      <!-- Rotating orbit (decorative) -->
+      <div class="hero-orbit" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Small badge: "Welcome to my digital space" -->
+      <div class="eyebrow reveal">
+        <span class="status-dot"></span>
+        <span data-i18n="hero.eyebrow">به فضای دیجیتال من خوش آمدید</span>
+      </div>
+
+      <!-- Main title: two lines, second line uses gradient text -->
+      <h1 class="reveal">
+        <span data-i18n="hero.titleLine1">ایده‌ها، تجربه‌ها و</span>
+        <br>
+        <span class="gradient-text" data-i18n="hero.titleLine2">دنیای من.</span>
+      </h1>
+
+      <!-- Short description below the title -->
+      <p class="hero-copy reveal" data-i18n="hero.description">
+        اینجا نقطه شروعی برای آشنایی با پروژه‌ها، علایق و چیزهایی است که می‌سازم و یاد می‌گیرم.
+      </p>
+
+      <!-- Primary actions: "Explore the site" + "More about me" -->
+      <div class="hero-actions reveal">
+        <a class="button button--primary" href="#explore">
+          <span data-i18n="hero.primary">کاوش در سایت</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button button--secondary" href="pages/about.html" data-i18n="hero.secondary">
+          بیشتر درباره من
+        </a>
+      </div>
+
+      <!-- Small note at the bottom of the hero -->
+      <div class="hero-note reveal">
+        <span class="note-line"></span>
+        <span data-i18n="hero.note">یک فضای ساده، هدفمند و همیشه در حال رشد</span>
+      </div>
+
+    </section>
+
+    <!-- ==========================================================
+         SECTION 2 — EXPLORE (quick-access cards)
+         6 cards: Projects, About, Journal, Gallery, Skills, Contact
+         ========================================================== -->
+    <section class="section container" id="explore">
+
+      <!-- Section heading: title + short description -->
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker" data-i18n="sections.kicker">دسترسی سریع</span>
+          <h2 data-i18n="sections.title">از کجا شروع کنیم؟</h2>
+        </div>
+        <p data-i18n="sections.description">
+          بخش موردنظرت را انتخاب کن و بیشتر کاوش کن.
+        </p>
+      </div>
+
+      <!-- Card grid (3 columns on desktop, 2 on tablet, 1 on mobile) -->
+      <div class="card-grid">
+
+        <!-- Card 01 — Projects -->
+        <a class="feature-card reveal" href="pages/projects.html">
+          <span class="card-icon" aria-hidden="true">⌘</span>
+          <span class="card-number" aria-hidden="true">01</span>
+          <h3 data-i18n="cards.projects.title">پروژه‌ها</h3>
+          <p data-i18n="cards.projects.description">
+            نگاهی به کارها، تجربه‌ها و پروژه‌هایی که ساخته‌ام.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Card 02 — About -->
+        <a class="feature-card reveal" href="pages/about.html">
+          <span class="card-icon" aria-hidden="true">✳</span>
+          <span class="card-number" aria-hidden="true">02</span>
+          <h3 data-i18n="cards.about.title">درباره من</h3>
+          <p data-i18n="cards.about.description">
+            با مسیر، علایق و چیزهایی که برایم مهم‌اند آشنا شو.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Card 03 — Journal (blog) -->
+        <a class="feature-card reveal" href="pages/blog.html">
+          <span class="card-icon" aria-hidden="true">▤</span>
+          <span class="card-number" aria-hidden="true">03</span>
+          <h3 data-i18n="cards.blog.title">یادداشت‌ها</h3>
+          <p data-i18n="cards.blog.description">
+            ایده‌ها، آموخته‌ها و نوشته‌هایی که دوست دارم به اشتراک بگذارم.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Card 04 — Gallery -->
+        <a class="feature-card reveal" href="pages/gallery.html">
+          <span class="card-icon" aria-hidden="true">▧</span>
+          <span class="card-number" aria-hidden="true">04</span>
+          <h3 data-i18n="cards.gallery.title">گالری</h3>
+          <p data-i18n="cards.gallery.description">
+            مجموعه‌ای از تصاویر و لحظه‌های منتخب.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Card 05 — Skills / Services -->
+        <a class="feature-card reveal" href="pages/services.html">
+          <span class="card-icon" aria-hidden="true">✧</span>
+          <span class="card-number" aria-hidden="true">05</span>
+          <h3 data-i18n="cards.services.title">مهارت‌ها</h3>
+          <p data-i18n="cards.services.description">
+            زمینه‌هایی که در آن‌ها فعالیت می‌کنم و رشد می‌کنم.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Card 06 — Contact (links to footer of this page) -->
+        <a class="feature-card reveal" href="#contact">
+          <span class="card-icon" aria-hidden="true">↗</span>
+          <span class="card-number" aria-hidden="true">06</span>
+          <h3 data-i18n="cards.contact.title">ارتباط</h3>
+          <p data-i18n="cards.contact.description">
+            برای گفت‌وگو، پیشنهاد یا همکاری با من در تماس باش.
+          </p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3 — ABOUT STRIP (short intro with gradient background)
+         ========================================================== -->
+    <section class="about-strip container reveal">
+
+      <span class="section-kicker" data-i18n="about.kicker">
+        چند کلمه درباره این فضا
+      </span>
+
+      <h2 data-i18n="about.title">
+        جایی برای ساختن، یادگرفتن و به‌اشتراک‌گذاشتن.
+      </h2>
+
+      <p data-i18n="about.description">
+        این وب‌سایت به‌مرور کامل‌تر می‌شود. می‌توانی از اینجا به بخش‌های مختلف آن سر بزنی و مسیر پیشرفت را دنبال کنی.
+      </p>
+
+      <a class="text-link" href="pages/about.html">
+        <span data-i18n="about.link">بیشتر بخوان</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       SITE FOOTER
+       Actual content is injected by components.js.
+       id="contact" is required for the "Contact" card and nav link.
+       ============================================================ -->
+  <footer class="site-footer container" id="contact" data-site-footer></footer>
+
+</body>
+</html>
