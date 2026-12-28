@@ -1,0 +1,112 @@
+/* ============================================================
+   FONT CONFIGURATION
+   The ONLY file you need to touch to change the site's fonts.
+
+   HOW TO CHANGE FONTS:
+   1. Drop new font files into assets/fonts/ using these exact
+      names (overwrite the existing ones — no code changes):
+
+        fa-regular.ttf      → weight 400  (Persian text)
+        fa-medium.ttf       → weight 500
+        fa-semibold.ttf     → weight 600
+        fa-bold.ttf         → weight 700
+        fa-extrabold.ttf    → weight 800
+
+        en-regular.ttf      → weight 400  (English text)
+        en-medium.ttf       → weight 500
+        en-semibold.ttf     → weight 600
+        en-bold.ttf         → weight 700
+        en-extrabold.ttf    → weight 800
+
+   2. (Optional) If the new font has a different family style
+      (e.g. serif instead of sans-serif), update the fallback
+      in the :root block at the bottom of this file.
+
+   The font files are preloaded by each HTML page for zero FOUT.
+
+   NOTE: font-family names below are generic ("SiteFA" / "SiteEN")
+   so they don't need to change when you swap the font files.
+   ============================================================ */
+
+/* ---- Persian (fa) font faces ---- */
+@font-face {
+    font-family: "SiteFA";
+    src: url("../fonts/fa-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteFA";
+    src: url("../fonts/fa-medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteFA";
+    src: url("../fonts/fa-semibold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteFA";
+    src: url("../fonts/fa-bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteFA";
+    src: url("../fonts/fa-extrabold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  /* ---- English (en) font faces ---- */
+  @font-face {
+    font-family: "SiteEN";
+    src: url("../fonts/en-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteEN";
+    src: url("../fonts/en-medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteEN";
+    src: url("../fonts/en-semibold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteEN";
+    src: url("../fonts/en-bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "SiteEN";
+    src: url("../fonts/en-extrabold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  /* ---- Font stack variables ----
+     Change the fallback (sans-serif) here if your font is serif/mono.
+     The primary names ("SiteFA" / "SiteEN") are generic and should
+     NOT be changed — they match the @font-face blocks above. */
+  :root {
+    --font-fa: "SiteFA", sans-serif;
+    --font-en: "SiteEN", sans-serif;
+  }
